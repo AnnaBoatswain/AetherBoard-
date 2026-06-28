@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>AetherBoard · Эфирная доска</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+
+    <div id="auth-overlay">
+        <div class="auth-card">
+            <h2>✨ AetherBoard</h2>
+            <p>Войдите, чтобы рисовать вместе</p>
+            <label for="auth-name">Ваше имя</label>
+            <input type="text" id="auth-name" placeholder="Например, Алексей" maxlength="20" autofocus />
+            <label for="auth-room" style="margin-top:12px;">Код комнаты</label>
+            <input type="text" id="auth-room" placeholder="Введите или оставьте для создания" maxlength="12" />
+            <button class="auth-btn" id="auth-btn">Войти в комнату</button>
+            <div class="auth-error" id="auth-error"></div>
+        </div>
+    </div>
+
+
+    <div id="app">
+
+
+        <header id="header">
+            <div class="logo">
+                <span>✦</span>
+                AetherBoard
+            </div>
+            <div class="room-info">
+                🏠 <span class="room-id" id="room-display">—</span>
+            </div>
+            <div class="user-badge">
+                <span class="avatar" id="user-avatar">А</span>
+                <span id="user-name-display">Алексей</span>
+            </div>
+            <div class="online-count" id="online-count">● 1</div>
+            <div class="header-actions">
+                <button class="header-btn" id="btn-undo" title="Отменить (Ctrl+Z)">↩</button>
+                <button class="header-btn" id="btn-redo" title="Повторить (Ctrl+Y)">↪</button>
+                <button class="header-btn danger" id="btn-clear" title="Очистить всё">✕</button>
+            </div>
+        </header>
+
+
+        <div id="toolbar">
+            <div class="tool-group">
+                <button class="tool-btn active" id="tool-draw" title="Рисовать (D)">✏️</button>
+                <button class="tool-btn" id="tool-sticky" title="Наклейка (S)">📌</button>
+                <button class="tool-btn" id="tool-select" title="Выбрать / двигать (V)">👆</button>
+                <!-- Новая кнопка ластика -->
+                <button class="tool-btn" id="tool-eraser" title="Ластик (E)">🧹</button>
+            </div>
+            <div class="tool-group">
+                <div class="color-picker-wrap">
+                    <label class="tool-label">Цвет</label>
+                    <input type="color" id="draw-color" value="#6c5ce7" />
+                </div>
+                <div class="size-slider-wrap">
+                    <label class="tool-label">Размер</label>
+                    <input type="range" id="draw-size" min="1" max="20" value="4" step="0.5" />
+                    <span class="size-value" id="size-display">4</span>
+                </div>
+            </div>
+            <div class="tool-group" style="border-right:none;">
+                <button class="tool-btn" id="btn-export" title="Экспорт PNG">⬇</button>
+            </div>
+        </div>
+
+
+        <div id="canvas-wrap">
+            <canvas id="canvas"></canvas>
+            <div id="sticky-layer"></div>
+        </div>
+
+
+        <footer id="footer">
+            <div class="status-left">
+                <span class="dot" id="status-dot"></span>
+                <span id="status-text">Соединение установлено</span>
+            </div>
+            <div class="status-right">
+                <span>🖱 <kbd>D</kbd> рисовать · <kbd>S</kbd> наклейка · <kbd>V</kbd> двигать · <kbd>E</kbd> ластик</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
